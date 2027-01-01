@@ -1,30 +1,31 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:foodshare_mali/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets(
+    'Vérification de la page d’accueil de FoodShare Mali',
+    (WidgetTester tester) async {
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+      // Lancer l'application
+      await tester.pumpWidget(const FoodShareMali());
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+      // Vérifier le nom de l'application
+      expect(
+        find.textContaining('FoodShare Mali'),
+        findsWidgets,
+      );
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
-  });
+      // Vérifier le bouton de connexion
+      expect(
+        find.text('Se connecter'),
+        findsOneWidget,
+      );
+
+      // Vérifier le bouton d'inscription
+      expect(
+        find.text('Créer un compte'),
+        findsOneWidget,
+      );
+    },
+  );
 }

@@ -282,7 +282,7 @@ class _ProfilCommercantPageState
                   : Image.network(
                       photo,
                       fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) =>
+                      errorBuilder: (_, _, _) =>
                           imageBoutiqueIndisponible(),
                     ),
             ),
@@ -499,7 +499,7 @@ class _ProfilCommercantPageState
                 : Image.network(
                     photo,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) =>
+                    errorBuilder: (_, _, _) =>
                         imageAlimentIndisponible(),
                   ),
           ),

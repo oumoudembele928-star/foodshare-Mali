@@ -24,8 +24,9 @@ Widget photoServeur(
 }) {
   final base = Uri.parse(ApiService.baseUrl);
   var uri = base.resolve(texte(v));
-  if (['localhost', '127.0.0.1'].contains(uri.host))
+  if (['localhost', '127.0.0.1'].contains(uri.host)) {
     uri = uri.replace(host: base.host);
+  }
   Widget vide() => Container(
     color: clair,
     height: hauteur,
@@ -93,8 +94,9 @@ class _EspaceCommercantPageState extends State<EspaceCommercantPage> {
   }
 
   void message(String s) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(s)));
+    }
   }
 
   void page(int i, {bool pubs = false, String? statut}) {
@@ -1130,8 +1132,9 @@ class _FormulaireCommercantState extends State<FormulaireCommercant> {
   }
 
   void message(String s) {
-    if (mounted)
+    if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(s)));
+    }
   }
 
   Future<void> choisirPhoto() async {
@@ -1161,10 +1164,11 @@ class _FormulaireCommercantState extends State<FormulaireCommercant> {
       context: context,
       initialTime: TimeOfDay.fromDateTime(debut),
     );
-    if (t != null && mounted)
+    if (t != null && mounted) {
       setState(
         () => limite = DateTime(d.year, d.month, d.day, t.hour, t.minute),
       );
+    }
   }
 
   Future<void> sauver() async {
@@ -1184,8 +1188,9 @@ class _FormulaireCommercantState extends State<FormulaireCommercant> {
           ? '0'
           : texte(data['prix']).replaceAll(',', '.');
       data['date_limite'] = limite!.toUtc().toIso8601String();
-      if (widget.initial != null)
+      if (widget.initial != null) {
         data['stock_initial'] = widget.initial!['quantite'];
+      }
     }
     setState(() => occupe = true);
     try {
@@ -1289,17 +1294,20 @@ class _FormulaireCommercantState extends State<FormulaireCommercant> {
                               'description',
                               'conditions_conservation',
                             ].contains(e.key) &&
-                            s.isEmpty)
+                            s.isEmpty) {
                           return 'Champ obligatoire';
+                        }
                         if (e.key == 'quantite') {
                           final n = int.tryParse(s);
-                          if (n == null || n < (widget.initial == null ? 1 : 0))
+                          if (n == null || n < (widget.initial == null ? 1 : 0)) {
                             return 'Quantité invalide';
+                          }
                         }
                         if (e.key == 'prix') {
                           final n = double.tryParse(s.replaceAll(',', '.'));
-                          if (n == null || !n.isFinite || n <= 0)
+                          if (n == null || !n.isFinite || n <= 0) {
                             return 'Prix positif obligatoire';
+                          }
                         }
                         return null;
                       },
