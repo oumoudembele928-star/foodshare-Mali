@@ -19,8 +19,9 @@ class ApiService {
   static dynamic verifier(http.Response r) {
     final d = decoder(r);
     if (r.statusCode >= 200 && r.statusCode < 300) return d;
-    if (r.statusCode == 401)
+    if (r.statusCode == 401) {
       throw Exception('Session expirée. Reconnectez-vous.');
+    }
     throw Exception(
       d is Map
           ? (d['message'] ?? d['detail'] ?? d.toString())
@@ -42,11 +43,13 @@ class ApiService {
         )
         .timeout(const Duration(seconds: 15));
     final d = verifier(r);
-    if (generation != StorageService.generation)
+    if (generation != StorageService.generation) {
       throw Exception('Session modifiée.');
+    }
     await StorageService.enregistrerAccessToken(d['access']);
-    if (d['refresh'] != null)
+    if (d['refresh'] != null) {
       await StorageService.enregistrerRefreshToken(d['refresh']);
+    }
     return d['access'] as String;
   }
 
@@ -72,8 +75,9 @@ class ApiService {
         data?.forEach((k, v) {
           if (v != null) req.fields[k] = v.toString();
         });
-        if (photo != null)
+        if (photo != null) {
           req.files.add(await http.MultipartFile.fromPath(champPhoto, photo));
+        }
         return http.Response.fromStream(await req.send())
             .timeout(const Duration(seconds: 45));
       }
@@ -90,8 +94,9 @@ class ApiService {
     if (auth && token == null) throw Exception('Veuillez vous reconnecter.');
     var r = await envoyer(token).timeout(const Duration(seconds: 60));
     if (auth && r.statusCode == 401) {
-      if (generation != StorageService.generation)
+      if (generation != StorageService.generation) {
         throw Exception('Session modifiée.');
+      }
       final actuel = await StorageService.getAccessToken();
       String nouveau;
       if (actuel != null && actuel != token) {
@@ -104,8 +109,9 @@ class ApiService {
           if (identical(_refreshEnCours, f)) _refreshEnCours = null;
         }
       }
-      if (generation != StorageService.generation)
+      if (generation != StorageService.generation) {
         throw Exception('Session modifiée.');
+      }
       r = await envoyer(nouveau).timeout(const Duration(seconds: 60));
     }
     return verifier(r);
