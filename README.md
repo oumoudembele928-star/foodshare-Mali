@@ -162,3 +162,31 @@ Version 1.0.0
 ---
 
 Ensemble, réduisons le gaspillage alimentaire au Mali !
+
+## Backend Django
+
+Le serveur Django et l'API REST sont disponibles
+dans un dépôt GitHub indépendant :
+
+https://github.com/oumoudembele928-star/foodshare-mali-backend
+
+Les instructions d'installation et de configuration
+du serveur sont disponibles dans son README.
+
+## Installation de l'APK sur Android
+
+1. Télécharger le fichier APK depuis la section Releases.
+2. Installer l'application sur un téléphone Android.
+3. Activer le débogage USB.
+4. Connecter le téléphone à l'ordinateur par USB.
+5. Démarrer le serveur Django sur le port 8080.
+6. Exécuter la commande suivante :
+
+```bash
+adb reverse tcp:8080 tcp:8080
+```
+
+7. Ouvrir l'application FoodShare Mali.
+
+Le serveur Django doit rester actif pendant
+l'utilisation de l'application.
